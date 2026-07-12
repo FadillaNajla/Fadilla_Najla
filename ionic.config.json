@@ -1,0 +1,7 @@
+{
+  "name": "PalungApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

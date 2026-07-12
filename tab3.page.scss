@@ -1,0 +1,55 @@
+ion-content{
+
+--background:#F5F7FA;
+
+}
+
+ion-toolbar{
+
+--background:#0F4C81;
+
+--color:white;
+
+}
+
+.login-header{
+
+text-align:center;
+
+margin:30px 0;
+
+}
+
+.login-header img{
+
+width:100px;
+
+height:100px;
+
+border-radius:50%;
+
+}
+
+.login-header h2{
+
+color:#0F4C81;
+
+font-weight:bold;
+
+}
+
+ion-card{
+
+border-radius:20px;
+
+box-shadow:0 8px 18px rgba(0,0,0,.15);
+
+}
+
+ion-button{
+
+--border-radius:30px;
+
+height:48px;
+
+}

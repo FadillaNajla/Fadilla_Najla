@@ -1,0 +1,178 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Admin Reservasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- LOGIN -->
+  <div *ngIf="!isLogin">
+
+    <ion-card>
+
+      <ion-card-header>
+        <ion-card-title>Login Admin</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ion-item>
+          <ion-label position="floating">
+            Username
+          </ion-label>
+
+          <ion-input
+            [(ngModel)]="username">
+          </ion-input>
+        </ion-item>
+
+        <br>
+
+        <ion-item>
+          <ion-label position="floating">
+            Password
+          </ion-label>
+
+          <ion-input
+            type="password"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <br>
+
+        <ion-button
+          expand="block"
+          color="primary"
+          (click)="login()">
+
+          LOGIN
+
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+  <!-- ADMIN -->
+  <div *ngIf="isLogin">
+
+    <ion-button
+      color="danger"
+      expand="block"
+      (click)="logout()">
+
+      LOGOUT
+
+    </ion-button>
+
+    <ion-card>
+
+      <ion-card-header>
+        <ion-card-title>
+          Dashboard
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p>
+          Total Booking :
+          {{ totalBooking }}
+        </p>
+
+        <p>
+          Total Pending :
+          {{ totalPending }}
+        </p>
+
+        <p>
+          Total Selesai :
+          {{ totalSelesai }}
+        </p>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <ion-card>
+
+      <ion-card-header>
+        <ion-card-title>
+          Data Reservasi
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ion-list>
+
+          <ion-item
+            *ngFor="let r of reservasi">
+
+            <ion-label>
+
+              <h2>{{r.nama}}</h2>
+
+              <p>No HP : {{r.no_hp}}</p>
+
+              <p>
+                {{r.tanggal}}
+                -
+                {{r.jam}}
+              </p>
+
+              <p>
+                Meja :
+                {{r.meja}}
+              </p>
+
+              <p>
+                Jumlah Orang :
+                {{r.jumlah_orang}}
+              </p>
+
+              <p>
+                Total :
+                Rp {{r.total_harga}}
+              </p>
+
+              <p>
+                Status :
+                {{r.status}}
+              </p>
+
+            </ion-label>
+
+            <ion-button
+              color="success"
+              size="small"
+              (click)="ubahStatus(r)">
+
+              Status
+
+            </ion-button>
+
+            <ion-button
+              color="danger"
+              size="small"
+              (click)="hapus(r)">
+
+              Hapus
+
+            </ion-button>
+
+          </ion-item>
+
+        </ion-list>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

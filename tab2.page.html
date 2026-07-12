@@ -1,0 +1,156 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Reservasi Cafe Palung</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-input label="Nama" [(ngModel)]="nama"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input label="No HP" [(ngModel)]="no_hp"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Tanggal</ion-label>
+    <ion-input type="date" [(ngModel)]="tanggal"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Jam</ion-label>
+    <ion-input type="time" [(ngModel)]="jam"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input
+      label="Jumlah Orang"
+      [(ngModel)]="jumlah_orang">
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-select
+      label="Pilih Meja"
+      [(ngModel)]="meja">
+
+      <ion-select-option value="Meja 1">Meja 1</ion-select-option>
+      <ion-select-option value="Meja 2">Meja 2</ion-select-option>
+      <ion-select-option value="Meja 3">Meja 3</ion-select-option>
+      <ion-select-option value="Meja 4">Meja 4</ion-select-option>
+      <ion-select-option value="Meja 5">Meja 5</ion-select-option>
+      <ion-select-option value="Meja 6">Meja 6</ion-select-option>
+
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+  <ion-select label="Pilih Menu" [(ngModel)]="selectedMenu">
+
+    <ion-select-option disabled>
+      == MAKANAN ==
+    </ion-select-option>
+
+    <ng-container *ngFor="let m of menuList">
+      <ion-select-option
+        *ngIf="m.kategori === 'Makanan'"
+        [value]="m.id">
+        {{ m.nama_menu }} - Rp {{ m.harga }}
+      </ion-select-option>
+    </ng-container>
+
+    <ion-select-option disabled>
+      == MINUMAN ==
+    </ion-select-option>
+
+    <ng-container *ngFor="let m of menuList">
+      <ion-select-option
+        *ngIf="m.kategori === 'Minuman'"
+        [value]="m.id">
+        {{ m.nama_menu }} - Rp {{ m.harga }}
+      </ion-select-option>
+    </ng-container>
+
+  </ion-select>
+</ion-item>
+  <ion-item>
+    <ion-input
+      type="number"
+      label="Jumlah Pesanan"
+      [(ngModel)]="jumlah">
+    </ion-input>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    (click)="tambahMenu()">
+
+    Tambah Menu
+
+  </ion-button>
+
+  <ion-list>
+
+    <ion-item *ngFor="let p of pesanan; let i=index">
+
+      <ion-label>
+
+        <h2>{{p.nama_menu}}</h2>
+
+        <p>{{p.jumlah}} x Rp {{p.harga}}</p>
+
+        <p>Subtotal : Rp {{p.subtotal}}</p>
+
+      </ion-label>
+
+      <ion-button
+        color="danger"
+        size="small"
+        (click)="hapusMenu(i)">
+
+        Hapus
+
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>
+        Total Harga
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      Rp {{totalHarga}}
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-item>
+
+    <ion-textarea
+      label="Catatan"
+      [(ngModel)]="catatan">
+
+    </ion-textarea>
+
+  </ion-item>
+
+  <ion-button
+    color="success"
+    expand="block"
+    (click)="simpan()">
+
+    Simpan Reservasi
+
+  </ion-button>
+
+</ion-content>
